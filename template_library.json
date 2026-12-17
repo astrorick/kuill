@@ -7,6 +7,7 @@
             "year": 2000,
             "doi": "https://doi.org/XXXXXX",
             "keywords": ["first keyword", "second keyword"],
+            "score": 7,
             "added": "YYYY-MM-DD HH:MM:SS",
             "pdf": "article_filename.pdf",
             "notes": "Your personal notes here."
@@ -18,6 +19,7 @@
             "year": 2000,
             "doi": "https://doi.org/XXXXXX",
             "keywords": ["first keyword", "second keyword"],
+            "score": 8,
             "added": "YYYY-MM-DD HH:MM:SS",
             "pdf": "article_filename.pdf",
             "notes": "Your personal notes here."
@@ -29,6 +31,7 @@
             "year": 2000,
             "doi": "https://doi.org/XXXXXX",
             "keywords": ["first keyword", "second keyword"],
+            "score": 5,
             "added": "YYYY-MM-DD HH:MM:SS",
             "pdf": "article_filename.pdf",
             "notes": "Your personal notes here."

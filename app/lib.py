@@ -19,6 +19,7 @@ class Article:
     keywords: list[str]
     added: str
     pdf: str
+    score: int | None
     notes: str
 
 class Library:
@@ -56,6 +57,7 @@ class Library:
                     keywords = article["keywords"],
                     added = article["added"],
                     pdf = article["pdf"],
+                    score = article["score"],
                     notes = article["notes"],
                 )
             )

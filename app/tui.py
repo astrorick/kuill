@@ -88,7 +88,7 @@ class KuillApp(App):
         self.details_block.border_title = "Details"
 
         # prepare the results table and populate once at startup
-        self.results_table.add_columns("ID", "First Author", "Title", "Venue", "Year", "Keywords")
+        self.results_table.add_columns("ID", "First Author", "Title", "Venue", "Year", "Keywords", "Score")
         self._refresh_results_table(self.library.articles_list)
         
         # focus search bar
@@ -157,6 +157,7 @@ class KuillApp(App):
                 article.venue,
                 article.year,
                 ", ".join(article.keywords),
+                self._format_score(article.score),
             )
 
         # move the cursor back onto the previously highlighted article, if it is still listed
@@ -183,6 +184,7 @@ class KuillApp(App):
                     f"**Year:** {article.year}",
                     f"**DOI:** {article.doi}",
                     f"**Keywords:** {', '.join(article.keywords)}",
+                    f"**Score:** {self._format_score(article.score)}",
                     f"**Added**: {article.added}",
                     f"**PDF:** {article.pdf}",
                     f"**Notes**: {article.notes}"
@@ -221,6 +223,10 @@ class KuillApp(App):
     def _get_article_by_id(self, id: int) -> lib.Article:
         return next((a for a in self.library.articles_list if a.id == id), None)
     
+    # format a score for display, with "~" standing in for an unrated article
+    def _format_score(self, score: int | None) -> str:
+        return f"{'~' if score is None else score}/10"
+
     # open the pdf pointed at by the provided path using the appropriate system process
     def _open_pdf_on_system(self, pdf_path: str) -> bool:
         system_type = platform.system()
