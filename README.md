@@ -7,7 +7,7 @@ Kuill is a terminal-based bibliography manager written in python that lets you b
 - Browse your library in an interactive results table with a details panel.
 - Rate each paper with a personal score, shown in both the results table and the details panel.
 - Search across authors, titles, venues, years and keywords using regex.
-- Open PDFs directly from the app using the default app for all major systems.
+- Open PDFs and the library folder directly from the app using the default app for all major systems.
 - Simple JSON database format, the only thing you'll need to maintain.
 
 ## Requirements

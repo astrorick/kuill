@@ -17,7 +17,7 @@ Screen {
         width: auto; height: 100%;
         text-style: bold; color: $primary
     }
-    #library_info_row_reload_button {
+    .library_info_row_button {
         width: auto; height: 1; min-width: 0;
         border: none;
         padding: 0 1 0 1; margin: 0 0 0 2;
@@ -31,6 +31,9 @@ Screen {
             border: none;
             background: $primary-darken-2;
         }
+    }
+    #library_info_row_open_folder_button {
+        margin: 0 0 0 1;
     }
 }
 

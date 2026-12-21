@@ -43,10 +43,12 @@ class KuillApp(App):
         with self.library_info_row:
             self.library_info_row_key_label = Label(id = "library_info_row_key_label", content = "Library File:")
             self.library_info_row_value_label = Label(id = "library_info_row_value_label", content = self.library.library_file_path)
-            self.library_info_row_reload_button = Button(id = "library_info_row_reload_button", label = "Reload")
+            self.library_info_row_reload_button = Button(id = "library_info_row_reload_button", classes = "library_info_row_button", label = "Reload")
+            self.library_info_row_open_folder_button = Button(id = "library_info_row_open_folder_button", classes = "library_info_row_button", label = "Open Folder")
             yield self.library_info_row_key_label
             yield self.library_info_row_value_label
             yield self.library_info_row_reload_button
+            yield self.library_info_row_open_folder_button
 
         # search row
         self.search_row = Horizontal(id = "search_row")
@@ -117,6 +119,11 @@ class KuillApp(App):
     @on(Button.Pressed, "#library_info_row_reload_button")
     def _on_library_info_row_reload_button_pressed(self) -> None:
         self._reload_library()
+
+    # open the folder containing the library file (abspath so a bare filename doesn't yield an empty dirname)
+    @on(Button.Pressed, "#library_info_row_open_folder_button")
+    def _on_library_info_row_open_folder_button_pressed(self) -> None:
+        self._open_on_system(os.path.dirname(os.path.abspath(self.library.library_file_path)))
 
     ###* Search Row Logic *###
 
@@ -207,7 +214,7 @@ class KuillApp(App):
     @on(Button.Pressed, "#details_open_pdf_button")
     def _on_details_open_pdf_button_pressed(self) -> None:
         article = self._get_article_by_id(self.results_table.get_row_at(self.results_table.cursor_row)[0])
-        self._open_pdf_on_system(os.path.join(os.path.dirname(self.library.library_file_path), article.pdf))
+        self._open_on_system(os.path.join(os.path.dirname(self.library.library_file_path), article.pdf))
 
     ###* Keybindings *###
 
@@ -227,8 +234,8 @@ class KuillApp(App):
     def _format_score(self, score: int | None) -> str:
         return f"{'~' if score is None else score}/10"
 
-    # open the pdf pointed at by the provided path using the appropriate system process
-    def _open_pdf_on_system(self, pdf_path: str) -> bool:
+    # open the file or folder pointed at by the provided path using the appropriate system process
+    def _open_on_system(self, path: str) -> bool:
         system_type = platform.system()
 
         if system_type not in ["Windows", "Linux", "Darwin"]:
@@ -236,10 +243,10 @@ class KuillApp(App):
             return False
 
         if system_type == "Windows":
-            os.startfile(pdf_path) #* TESTED
+            os.startfile(path) #* TESTED
         elif system_type == "Linux":
-            subprocess.call(('xdg-open', pdf_path)) #* TESTED
+            subprocess.call(('xdg-open', path)) #* TESTED
         elif system_type == "Darwin":
-            subprocess.call(("open", pdf_path)) # TODO: to be tested
+            subprocess.call(("open", path)) # TODO: to be tested
 
         return True
